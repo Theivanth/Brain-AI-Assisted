@@ -1,0 +1,1 @@
+Local model, dataset, and evaluation outputs. Generated contents are ignored by Git. Publish only an explicitly verified export manifest to a private Hugging Face repository. Hospital-derived artifacts require a separately designed hospital-approved storage path; this scaffold blocks hospital export classifications.

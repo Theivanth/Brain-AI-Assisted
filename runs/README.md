@@ -1,0 +1,1 @@
+Local run records, prepared Kaggle jobs, downloaded GPU results, and receipts. Contents are ignored by Git. Every execution should retain input/config/code hashes, environment versions, random seed, output hashes, and immutable provider version/revision receipts. Runtime records may contain patient identifiers and must remain inside the approved environment.

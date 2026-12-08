@@ -1,0 +1,1 @@
+Place hospital-approved, pinned model snapshots here for offline use. No model is selected or downloaded by this scaffold. A future model adapter must verify its manifest and record exact weights, tokenizer, preprocessing, runtime, and template versions.

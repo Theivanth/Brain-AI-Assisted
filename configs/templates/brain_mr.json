@@ -1,0 +1,9 @@
+{
+  "id": "brain-mr-placeholder",
+  "version": "0.1.0",
+  "title": "Brain MRI",
+  "modality": "MR",
+  "department_approved": false,
+  "sections": ["history", "current_findings", "impression"],
+  "note": "Development placeholder. Replace with the department's approved template."
+}

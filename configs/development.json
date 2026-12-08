@@ -1,0 +1,8 @@
+{
+  "profile": "development",
+  "seed": 20261208,
+  "external_data_classes": ["synthetic", "public_non_patient"],
+  "kaggle": {"private": true, "internet": false, "accelerator": "NvidiaTeslaT4"},
+  "huggingface": {"private": true, "dataset_name": "brain-reporting-dev-data", "artifact_name": "brain-reporting-artifacts"},
+  "clinical_inference_enabled": false
+}

@@ -1,0 +1,14 @@
+{
+  "profile": "onprem",
+  "network_egress": "deny_at_hospital_firewall",
+  "remote_jobs_enabled": false,
+  "artifact_loading": "local_verified_files_only",
+  "clinical_inference_enabled": false,
+  "report_status": "unverified_draft",
+  "automatic_release": false,
+  "patient_summary_enabled": false,
+  "voice_languages": ["en-IN"],
+  "code_mixing": "pending_Hindi_Gujarati_confirmation",
+  "draft_latency_target_seconds": 10,
+  "latency_target_validated": false
+}

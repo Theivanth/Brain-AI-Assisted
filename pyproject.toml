@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-reporting"
+version = "0.1.0"
+description = "Local-first research foundation for brain CT/MRI report assistance"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+dicom = ["pydicom==3.0.1"]
+remote = ["kaggle==1.8.4", "huggingface_hub==1.33.0"]
+
+[project.scripts]
+brain = "brain_reporting.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

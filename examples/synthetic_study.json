@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "patient_id": "SYNTHETIC-PATIENT-001",
+  "study_id": "SYNTHETIC-STUDY-001",
+  "study_date": "2026-12-08T09:00:00+05:30",
+  "modality": "CT",
+  "history": [
+    {
+      "id": "history-001",
+      "patient_id": "SYNTHETIC-PATIENT-001",
+      "target_study_id": "SYNTHETIC-STUDY-001",
+      "source": "synthetic://referral-001",
+      "date": "2026-12-07",
+      "text": "Synthetic referral: headache. No real patient information."
+    }
+  ],
+  "current_observations": [
+    {
+      "id": "observation-001",
+      "study_id": "SYNTHETIC-STUDY-001",
+      "finding_id": "synthetic-lesion-001",
+      "text": "Synthetic test observation: a 6 mm left frontal focus is supplied for workflow testing only.",
+      "laterality": "left",
+      "anatomical_term": "frontal",
+      "measurement": {"value": 6, "unit": "mm"},
+      "negated": false,
+      "urgent": true,
+      "include_in_impression": true,
+      "evidence": [{"series_uid": "SYNTHETIC-SERIES-001", "sop_instance_uid": "SYNTHETIC-INSTANCE-001"}]
+    }
+  ]
+}
