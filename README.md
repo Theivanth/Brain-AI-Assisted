@@ -71,6 +71,18 @@ python scripts/brain.py kaggle-collect --kernel-version theivanth/brain-reportin
 
 The collector accepts only the exact six expected files, verifies the output manifest, source/config/seed lineage, CUDA runtime and synthetic-only metrics, and writes separate data/model export manifests. It never deserializes checkpoint files.
 
+### Completed training run (synthetic only)
+
+The available development dataset has been trained once by the private Kaggle GPU job. This is an infrastructure smoke model, not a brain CT/MRI model:
+
+- Kernel/version: `theivanth/brain-reporting-gpu-smoke/1`
+- Runtime: Tesla T4, deterministic CUDA settings, five optimization steps
+- Input: `runs/kaggle-001-collected/synthetic-volumes.pt` (16 generated `16x16x16` tensors; SHA-256 `a2acd134f83d98af0eb5eabebbb8f8d98bdfefee5ea04f7a5b0bdfc5495949fe`)
+- Output: `runs/kaggle-001-collected/smoke-checkpoint.pt` (SHA-256 `6e40b7936c1ebe234f4c916aee2e845f4d9d87c1b3a0b69745077e57d63bb7cb`)
+- Loss trace: `0.6630377` to `0.6629691`; no clinical metrics were produced
+
+The listed public/gated clinical datasets are not present locally and are not included in this run. Their registry entries remain `training_enabled: false` until the owner records the exact source revision, access receipt, permitted use, checksum and patient-level split. This prevents the synthetic smoke checkpoint from being mistaken for a trained clinical reporting system.
+
 ## Hugging Face development storage
 
 ```powershell
