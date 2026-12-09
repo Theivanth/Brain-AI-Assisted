@@ -6,6 +6,18 @@ from pathlib import Path
 from .domain import required_text, validate_study
 
 
+REQUIRED_SECTIONS = ("history", "current_findings", "impression")
+
+
+def template_sections(template):
+    sections = template.get("sections")
+    if (not isinstance(sections, list) or len(sections) != len(REQUIRED_SECTIONS)
+            or any(not isinstance(section, str) for section in sections)
+            or set(sections) != set(REQUIRED_SECTIONS)):
+        raise ValueError("template.sections must contain history, current_findings, and impression exactly once")
+    return list(sections)
+
+
 def consistency_flags(observations):
     """Compare observations explicitly assigned the same finding_id.
 
@@ -37,10 +49,15 @@ def consistency_flags(observations):
 
 def build_draft(study, template):
     validate_study(study)
+    if not isinstance(template, dict):
+        raise ValueError("template must be an object")
     if template.get("modality") != study["modality"]:
         raise ValueError("template modality does not match study")
     for key in ("id", "version", "title"):
         required_text(template.get(key), f"template.{key}")
+    if not isinstance(template.get("department_approved", False), bool):
+        raise ValueError("template.department_approved must be boolean")
+    sections = template_sections(template)
     observations = study.get("current_observations", [])
     flags = consistency_flags(observations)
     alerts = [{"observation_id": item["id"],
@@ -56,7 +73,11 @@ def build_draft(study, template):
         "synthetic": study.get("synthetic", False),
         "patient_id": study["patient_id"], "study_id": study["study_id"],
         "study_date": study["study_date"], "modality": study["modality"],
-        "template": {key: template.get(key) for key in ("id", "version", "title", "department_approved")},
+        "template": {
+            **{key: template[key] for key in ("id", "version", "title")},
+            "department_approved": template.get("department_approved", False),
+            "sections": sections,
+        },
         "history": study.get("history", []),
         "current_findings": observations,
         "impression": impression,
@@ -77,18 +98,23 @@ def render_report(draft):
         lines.append("SYNTHETIC WORKFLOW DEMONSTRATION")
     if not draft["template"]["department_approved"]:
         lines.append("TEMPLATE PLACEHOLDER - DEPARTMENT APPROVAL PENDING")
-    lines += ["", "HISTORICAL INFORMATION (not current image observations)"]
+    history = ["HISTORICAL INFORMATION (not current image observations)"]
     for item in draft["history"]:
-        lines.append(f"- [{item['id']}] {item['date']} | {item['source']}: {item['text']}")
+        history.append(f"- [{item['id']}] {item['date']} | {item['source']}: {item['text']}")
     if not draft["history"]:
-        lines.append("No history supplied.")
-    lines += ["", "CURRENT STUDY FINDINGS"]
+        history.append("No history supplied.")
+    current_findings = ["CURRENT STUDY FINDINGS"]
     for item in draft["current_findings"]:
-        lines.append(f"- [{item['id']}] {item['text']}")
+        current_findings.append(f"- [{item['id']}] {item['text']}")
     if not draft["current_findings"]:
-        lines.append("No current observations supplied. This does not imply a normal examination.")
-    lines += ["", "IMPRESSION (unverified)"]
-    lines += [f"- {text}" for text in draft["impression"]]
+        current_findings.append("No current observations supplied. This does not imply a normal examination.")
+    contents = {
+        "history": history,
+        "current_findings": current_findings,
+        "impression": ["IMPRESSION (unverified)"] + [f"- {text}" for text in draft["impression"]],
+    }
+    for section in template_sections(draft["template"]):
+        lines += [""] + contents[section]
     if draft["alerts"]:
         lines += ["", "POTENTIALLY CRITICAL OBSERVATIONS - REVIEW REQUIRED"]
         lines += [f"- {item['observation_id']}: {item['message']}" for item in draft["alerts"]]
@@ -101,9 +127,9 @@ def render_report(draft):
 def run_demo(input_path, output_dir, templates_dir=None):
     input_path = Path(input_path)
     study = json.loads(input_path.read_text(encoding="utf-8"))
+    validate_study(study)
     if study.get("synthetic") is not True:
         raise ValueError("run_demo accepts explicitly synthetic fixtures only")
-    validate_study(study)
     if templates_dir is None:
         templates_dir = Path(__file__).resolve().parents[2] / "configs" / "templates"
     template_path = Path(templates_dir) / f"brain_{study['modality'].lower()}.json"

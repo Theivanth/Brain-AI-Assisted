@@ -12,7 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest==9.2.0"]
 dicom = ["pydicom==3.0.1"]
-remote = ["kaggle==1.8.4", "huggingface_hub==1.33.0"]
+remote = ["kaggle==1.8.4", "kagglesdk==0.1.38", "huggingface_hub==1.33.0", "six==1.17.0"]
 
 [project.scripts]
 brain = "brain_reporting.cli:main"

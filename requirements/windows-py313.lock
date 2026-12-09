@@ -1,0 +1,37 @@
+# Generated 2026-12-09 on Windows with CPython 3.13.0.
+# `brain-reporting` is installed editable from this checkout and is intentionally omitted.
+# This is a platform-specific transitive lock for local development, not a hospital deployment image.
+anyio==4.16.0
+bleach==6.4.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+filelock==4.4.1
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore==1.0.9
+httpx==0.29.0
+huggingface_hub==1.33.0
+idna==3.21
+iniconfig==2.3.1
+kaggle==1.8.4
+kagglesdk==0.1.38
+packaging==26.4
+pluggy==1.7.0
+protobuf==7.36.2
+pydicom==3.0.1
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+python-slugify==9.2.1
+PyYAML==6.0.4
+requests==2.34.2
+six==1.17.0
+text-unidecode==1.3
+tqdm==4.70.1
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+webencodings==0.6.1

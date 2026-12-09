@@ -39,6 +39,10 @@ def main(argv=None) -> int:
     submit.add_argument("--folder", required=True)
     status = subs.add_parser("kaggle-status")
     status.add_argument("kernel_id")
+    collect = subs.add_parser("kaggle-collect", help="Download and verify outputs from an exact kernel version")
+    collect.add_argument("--kernel-version", required=True, help="owner/slug/version-number")
+    collect.add_argument("--out", required=True)
+    collect.add_argument("--submission-folder", required=True)
     hf_init = subs.add_parser("hf-init", help="Create/verify two private development repositories")
     hf_init.add_argument("--namespace", required=True)
     hf_init.add_argument("--receipt", required=True)
@@ -70,6 +74,8 @@ def main(argv=None) -> int:
             contents = source.read_bytes()
             config = {"mode": "synthetic_demo", "seed": args.seed}
             context = capture_run_context(repo, config=config, seed=args.seed)
+            if not context["git"]["commit"] or context["git"]["dirty"] is not False:
+                raise ValueError("Commit source changes before running a reproducible demo")
             out.mkdir(parents=True)
             (out / "input.json").write_bytes(contents)
             template_dir = out / "templates"
@@ -120,6 +126,9 @@ def main(argv=None) -> int:
                 remotes._require_repo_id(args.kernel_id)
                 proc = subprocess.run(["kaggle", "kernels", "status", args.kernel_id], check=True, text=True, capture_output=True, timeout=90)
                 result = {"kernel_id": args.kernel_id, "status": proc.stdout.strip()}
+            elif args.command == "kaggle-collect":
+                from .kaggle_collect import collect_kaggle
+                result = collect_kaggle(args.kernel_version, Path(args.out), Path(args.submission_folder))
             elif args.command == "hf-init":
                 if Path(args.receipt).exists():
                     raise ValueError("Choose a new receipt filename")

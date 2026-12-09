@@ -127,6 +127,8 @@ def publish_huggingface(root: Path, manifest_path: Path, repo_id: str, repo_type
         raise ValueError("Choose a new receipt filename; run records are immutable")
     manifest = read_manifest(manifest_path)
     verify_export_manifest(root, manifest, "huggingface")
+    if any(record["path"].casefold() == "export-manifest.json" for record in manifest["files"]):
+        raise ValueError("export-manifest.json is reserved for the bundle manifest")
     from huggingface_hub import CommitOperationAdd, HfApi
     api = HfApi()
     info = api.repo_info(repo_id, repo_type=repo_type)

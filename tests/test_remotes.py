@@ -223,3 +223,20 @@ def test_hf_does_not_overwrite_existing_receipt(hf_bundle, tmp_path, monkeypatch
         remotes.publish_huggingface(root, path, "owner/repo", "dataset", receipt)
     assert calls == []
     assert receipt.read_text() == "original receipt"
+
+
+def test_hf_rejects_reserved_manifest_filename_before_provider_call(tmp_path, monkeypatch):
+    root = tmp_path / "bundle"
+    root.mkdir()
+    (root / "export-manifest.json").write_text("{}", encoding="utf-8")
+    manifest = create_export_manifest(
+        root, ["export-manifest.json"], classification="synthetic",
+        source_uri="project://brain-reporting/test", source_revision=COMMIT,
+        origin="Synthetic test fixture",
+    )
+    path = tmp_path / "manifest.json"
+    write_manifest(path, manifest)
+    calls = install_hf_fake(monkeypatch)
+    with pytest.raises(ValueError, match="reserved"):
+        remotes.publish_huggingface(root, path, "owner/repo", "dataset", tmp_path / "receipt.json")
+    assert calls == []

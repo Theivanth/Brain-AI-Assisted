@@ -25,7 +25,7 @@ runs/                    Run records, staged jobs and receipts; Git-ignored
 
 ## Run locally
 
-Python 3.11+; the demo has no third-party dependencies and performs no network calls. Run commands from this repository root.
+Python 3.11+; the demo has no third-party dependencies and performs no network calls. Run commands from this repository root with source changes committed so the run identifies reproducible code.
 
 ```powershell
 python scripts/brain.py demo --out runs/demo-001
@@ -63,6 +63,14 @@ Preparation creates a private GPU job with internet disabled, no attached datase
 
 Retain the Kaggle kernel version reported by submission. Download that exact version's outputs, verify `output-manifest.json`, and preserve both the submission and download receipts before publishing selected files. The documented [Kaggle kernel interface](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md) describes push, status and output operations; available accelerator access is account-dependent.
 
+For the completed smoke run, collect the numbered version through the SDK-backed verifier (the installed CLI can silently ignore a version suffix):
+
+```powershell
+python scripts/brain.py kaggle-collect --kernel-version theivanth/brain-reporting-gpu-smoke/1 --out runs/kaggle-001-collected --submission-folder runs/kaggle-001
+```
+
+The collector accepts only the exact six expected files, verifies the output manifest, source/config/seed lineage, CUDA runtime and synthetic-only metrics, and writes separate data/model export manifests. It never deserializes checkpoint files.
+
 ## Hugging Face development storage
 
 ```powershell
@@ -78,6 +86,7 @@ An export classification is a human declaration, not automated de-identification
 ## Implementation and validation
 
 - [Architecture and deployment boundaries](docs/architecture.md)
+- [Provisioned resources and initial revisions](docs/provisioning.md)
 - [Input, report and provenance contracts](docs/data_contracts.md)
 - [Separate CT/MRI and voice evaluation](docs/evaluation.md)
 - [Milestones and remaining decisions](docs/roadmap.md)
