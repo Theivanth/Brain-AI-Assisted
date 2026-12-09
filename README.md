@@ -89,6 +89,7 @@ An export classification is a human declaration, not automated de-identification
 - [Provisioned resources and initial revisions](docs/provisioning.md)
 - [Input, report and provenance contracts](docs/data_contracts.md)
 - [Separate CT/MRI and voice evaluation](docs/evaluation.md)
+- [Dataset registry and staged training plan](docs/dataset_plan.md)
 - [Milestones and remaining decisions](docs/roadmap.md)
 
 The CT/MR templates are placeholders awaiting department configuration. Voice support currently compares supplied text and confirms edits; it does not transcribe audio. Indian English and Hindi/Gujarati code-mixing need dedicated evaluation. The proposed under-ten-second draft target remains unvalidated. No automatic signing, diagnosis release or patient-summary distribution is implemented.
